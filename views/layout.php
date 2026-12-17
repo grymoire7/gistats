@@ -65,6 +65,11 @@
         document.addEventListener('DOMContentLoaded', function () {
             htmx.config.scrollBehavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
         });
+
+        // A short haptic tick on the key buttons (Android only; iPhones have no navigator.vibrate).
+        document.addEventListener('click', function (e) {
+            if (navigator.vibrate && e.target.closest('[data-haptic]')) navigator.vibrate(15);
+        });
     </script>
     <script>
         document.cookie = 'tz=' + encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone) + '; path=/; SameSite=Strict';

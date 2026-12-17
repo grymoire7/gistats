@@ -80,7 +80,7 @@ $errors = $errors ?? [];
 
         <div class="entry-actions">
             <div class="entry-actions-group">
-                <button type="submit" class="btn-primary">
+                <button type="submit" class="btn-primary" data-haptic>
                     <span class="label-idle">Save</span><span class="label-busy">Saving…</span>
                 </button>
                 <?php if ($isEdit): ?>
@@ -90,12 +90,12 @@ $errors = $errors ?? [];
                     hx-swap="outerHTML">Cancel</button>
                 <?php else: ?>
                 <button type="button" class="btn-outline" onclick="resetForm()">Reset</button>
-                <button type="button" id="timer-btn" class="btn-outline" onclick="toggleTimer()">▶</button>
+                <button type="button" id="timer-btn" class="btn-outline" data-haptic onclick="toggleTimer()">▶</button>
                 <?php endif; ?>
             </div>
             <input type="hidden" name="urgency" id="urgency-input" value="<?= $urgencyVal ? '1' : '0' ?>">
             <button type="button" id="urgency-btn"
-                class="btn-urgency<?= $urgencyVal ? ' active' : '' ?>"
+                class="btn-urgency<?= $urgencyVal ? ' active' : '' ?>" data-haptic
                 onclick="toggleUrgency()">Urgency <?= $urgencyVal ? '🫪' : '😌' ?></button>
         </div>
         <div style="min-height:24px;display:flex;align-items:center;">
