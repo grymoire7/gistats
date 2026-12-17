@@ -84,12 +84,12 @@ $errors = $errors ?? [];
                     <span class="label-idle">Save</span><span class="label-busy">Saving…</span>
                 </button>
                 <?php if ($isEdit): ?>
-                <button type="button" class="btn-outline"
+                <button type="button" class="btn-outline" data-haptic
                     hx-get="<?= htmlspecialchars($baseUrl) ?>/entries/new"
                     hx-target="#entry-form-wrap"
                     hx-swap="outerHTML">Cancel</button>
                 <?php else: ?>
-                <button type="button" class="btn-outline" onclick="resetForm()">Reset</button>
+                <button type="button" class="btn-outline" data-haptic onclick="resetForm()">Reset</button>
                 <button type="button" id="timer-btn" class="btn-outline" data-haptic onclick="toggleTimer()">▶</button>
                 <?php endif; ?>
             </div>

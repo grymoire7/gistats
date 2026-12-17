@@ -33,7 +33,23 @@ test('tapping Save gives a haptic tick, including on the form htmx swaps in', as
   expect(await vibrations(page)).toHaveLength(2);
 });
 
-test('other buttons stay silent', async ({ page }) => {
+test('tapping Reset gives a haptic tick', async ({ page }) => {
   await page.getByRole('button', { name: 'Reset' }).click();
+  expect(await vibrations(page)).toHaveLength(1);
+});
+
+test('tapping Cancel in Edit mode gives a haptic tick', async ({ page }) => {
+  await fillEntry(page);
+  await page.locator('#entry-form button[type=submit]').click();
+  await expect(page.locator('#flash-msg')).toHaveText('Saved!');
+  await page.locator('[hx-get$="/edit"]').first().click();
+  const cancel = page.locator('#entry-form-wrap').getByRole('button', { name: 'Cancel' });
+  await page.evaluate(() => { window.__vibrations = []; });
+  await cancel.click();
+  expect(await vibrations(page)).toHaveLength(1);
+});
+
+test('buttons outside the entry form action row stay silent', async ({ page }) => {
+  await page.locator('#nav-toggle').click();
   expect(await vibrations(page)).toEqual([]);
 });
