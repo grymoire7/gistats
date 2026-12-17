@@ -33,7 +33,7 @@ if ($entry) {
 }
 $errors = $errors ?? [];
 ?>
-<div id="entry-form-wrap" class="card" style="margin-bottom:20px;">
+<div id="entry-form-wrap" class="card<?= $isEdit ? ' editing' : '' ?>" style="margin-bottom:20px;">
     <h2 style="margin:0 0 16px;font-size:16px;font-weight:600;">
         <?= $isEdit ? 'Edit Entry' : 'New Entry' ?>
     </h2>

@@ -36,11 +36,11 @@ foreach ($entries as $row):
         <button class="btn-outline" style="font-size:11px;padding:3px 10px;"
             hx-get="<?= htmlspecialchars($baseUrl) ?>/entries/<?= $id ?>/edit"
             hx-target="#entry-form-wrap"
-            hx-swap="outerHTML">Edit</button>
+            hx-swap="outerHTML show:window:top">Edit</button>
         <button class="btn-outline" style="font-size:11px;padding:3px 10px;margin-left:4px;"
             hx-get="<?= htmlspecialchars($baseUrl) ?>/entries/<?= $id ?>/copy"
             hx-target="#entry-form-wrap"
-            hx-swap="outerHTML">Copy</button>
+            hx-swap="outerHTML show:window:top">Copy</button>
         <button class="btn-danger" style="font-size:11px;padding:3px 10px;margin-left:4px;"
             hx-get="<?= htmlspecialchars($baseUrl) ?>/entries/<?= $id ?>/confirm-delete"
             hx-target="#entry-<?= $id ?>"

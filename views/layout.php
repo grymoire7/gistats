@@ -61,6 +61,12 @@
     </main>
 
     <script>
+        // Edit and Copy scroll back to the Entry form; glide there unless the phone asks for less motion.
+        document.addEventListener('DOMContentLoaded', function () {
+            htmx.config.scrollBehavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+        });
+    </script>
+    <script>
         document.cookie = 'tz=' + encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone) + '; path=/; SameSite=Strict';
     </script>
     <script>
